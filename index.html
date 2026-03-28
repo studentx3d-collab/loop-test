@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<body style="text-align:center; margin-top:50px;">
+
+<h2 id="text">Loading...</h2>
+
+<script>
+let max = 100;
+
+let params = new URLSearchParams(window.location.search);
+let count = parseInt(params.get("n")) || 1;
+
+document.getElementById("text").innerText = "Page " + count;
+
+if(count < max){
+  setTimeout(()=>{
+    window.location.href = "?n=" + (count + 1);
+  }, 300);
+} else {
+  document.getElementById("text").innerText = "خلصنا 😈";
+}
+</script>
+
+</body>
+</html>
